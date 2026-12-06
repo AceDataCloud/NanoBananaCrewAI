@@ -2,11 +2,17 @@
 
 Independent native **Nano Banana** image tools for CrewAI. Provided by **Ace Data Cloud**, not an official Nano Banana or CrewAI product. This is a standalone service package; no all-services bundle or generic provider setup is required.
 
-[简体中文](https://github.com/AceDataCloud/NanoBananaCrewAI/blob/3763986239aafa19083d9130bf71059da087584f/readme/README_zh_Hans.md) · [Current models and prices](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen&utm_content=nanobananacrewai_package_pricing)
+[简体中文](https://github.com/AceDataCloud/NanoBananaCrewAI/blob/3763986239aafa19083d9130bf71059da087584f/readme/README_zh_Hans.md) · [Current models and prices](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen)
 
 ## 1. Install the stable release
 
-The Ace-maintained **NanoBanana** native CrewAI tools are merged on main and released as **0.1.0**. This is a standalone service package. It is **not an official CrewAI/AMP catalog listing**, and no PyPI publication is claimed yet. Install the public wheel with its exact SHA256:
+Install the published package from [PyPI](https://pypi.org/project/crewai-nano-banana/):
+
+```bash
+python -m pip install crewai-nano-banana
+```
+
+For a hash-pinned installation of the original release, use the wheel below.
 
 ```bash
 uv add 'crewai-nano-banana @ https://github.com/AceDataCloud/NanoBananaCrewAI/releases/download/v0.1.0/crewai_nano_banana-0.1.0-py3-none-any.whl#sha256=fac794b45811fe3aa2b4ec64f3c10694b96aa31fc1ed40f9b581d0921adb14f9'
@@ -18,13 +24,13 @@ Or install the exact merged source:
 uv add 'crewai-nano-banana @ git+https://github.com/AceDataCloud/NanoBananaCrewAI.git@3763986239aafa19083d9130bf71059da087584f'
 ```
 
-[Stable release](https://github.com/AceDataCloud/NanoBananaCrewAI/releases/tag/v0.1.0) · [Merged source](https://github.com/AceDataCloud/NanoBananaCrewAI/commit/3763986239aafa19083d9130bf71059da087584f). Tags and pages are informational; the immutable source SHA or wheel SHA256 binds the artifact. Historical previews remain unchanged and are not the recommended version. When an existing authorized PyPI publisher can publish after the shared new-project quota resets, the normal `uv add crewai-nano-banana` command will become available; do not assume publication before registry readback.
+[Stable release](https://github.com/AceDataCloud/NanoBananaCrewAI/releases/tag/v0.1.0) · [Merged source](https://github.com/AceDataCloud/NanoBananaCrewAI/commit/3763986239aafa19083d9130bf71059da087584f). Tags and pages are informational; the immutable source SHA or wheel SHA256 binds the artifact. Historical previews remain unchanged and are not the recommended version.
 
 CrewAI requires Python3.10–3.13. Complete Linux installation, tests and clean-wheel checks passed. Intel macOS may lack the mandatory lancedb wheel; use a supported Linux environment instead of skipping dependencies for production.
 
 ## 2. Register / sign in and get your own API Token
 
-1. Open [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen&utm_content=nanobananacrewai_package_api_key); register and sign in.
+1. Open [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen); register and sign in.
 2. Open **General application**, check **Nano Banana** service access, current model price and balance. A service-specific application can only use its entitled service.
 3. Copy the selected API Key using icon **1**, or **Manage Keys** **2** → **Create** for a separate `Nano Banana CrewAI` key.
 
@@ -37,6 +43,10 @@ CrewAI requires Python3.10–3.13. Complete Linux installation, tests and clean-
 Historical authentic Ace screenshots reused unchanged from SunoDify commit `8d3d03570e73324220f111f7fe343da0792a8071`, retrieved 2026-10-18. The second image's old name `Dify tutorial` is an example only: use `Nano Banana CrewAI`. No visible real credential is included; [image sources](https://raw.githubusercontent.com/AceDataCloud/NanoBananaCrewAI/3763986239aafa19083d9130bf71059da087584f/assets/tutorial/source.json).
 
 Set the raw consumer Token in environment variable `ACEDATACLOUD_API_KEY` through secure terminal input or a secret manager. It is not a `platform-...` management Token and must not include `Bearer `, spaces or quotation marks. Never place it in prompts, screenshots, committed `.env` or workflow exports. `api_key=...` may be supplied from secure credential storage and is excluded from serialization.
+
+```bash
+export ACEDATACLOUD_API_KEY="YOUR_APPLICATION_API_KEY"
+```
 
 ## 3. Add the named native tools
 
@@ -61,7 +71,7 @@ The two discoverable tool names are **Nano Banana by Ace Data Cloud - Generate I
 
 Native `/nano-banana/images`: action generate/edit, model nano-banana*, prompt, optional reference image_urls, count 1..4, aspect_ratio and uppercase resolution 1K/2K/4K. Editing requires image_urls. These are not GPT Image size/quality/n fields. Model-specific resolutions, aspects and reference limits remain subject to current service rules.
 
-Check [the current model catalog and price](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen&utm_content=nanobananacrewai_package_first_use) before calling; model IDs are passed unchanged and no substitute model is added. The following values are examples from the pinned current API contract, not permanent defaults. **Executing generation is billable**; this guide does not run it.
+Check [the current model catalog and price](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen) before calling; model IDs are passed unchanged and no substitute model is added. The following values are examples from the pinned current API contract, not permanent defaults. **Executing generation is billable**; this guide does not run it.
 
 ```python
 import json
